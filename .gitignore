@@ -1,4 +1,3 @@
-
 # Playwright
 node_modules/
 /test-results/
@@ -6,3 +5,23 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/.playwright/
+
+# Playwright CLI & MCP logs/snapshots
+.playwright-cli/
+.playwright-mcp/
+
+# Allure Reports
+/allure-report/
+/allure-results/
+
+# Auth & Environment Secrets (Never commit credentials)
+/auth/
+/env/*.env
+.env
+.env.*
+!.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
