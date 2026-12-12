@@ -1,10 +1,10 @@
 import { Page, Locator } from '@playwright/test';
 
 export class LoginPage{
-    page: Page;
-    userName: Locator;
-    password: Locator;
-    loginButton: Locator;
+    readonly page: Page;
+    readonly userName: Locator;
+    readonly password: Locator;
+    readonly loginButton: Locator;
     constructor(page: Page){
         this.page = page;
         this.userName = page.locator('#user-name');

@@ -1,10 +1,10 @@
 import { Page, Locator } from "@playwright/test";
 
 export class ProductListPage{
-    page: Page;
-    addToCartButton: Locator;
-    cartBadgeIcon: Locator;
-    cartIcon: Locator;
+    readonly page: Page;
+    readonly addToCartButton: Locator;
+    readonly cartBadgeIcon: Locator;
+    readonly cartIcon: Locator;
 
     constructor(page: Page){
         this.page = page;

@@ -2,11 +2,13 @@ import { test as base, Fixtures } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductListPage } from '../pages/ProductListPage';
 import { CartPage } from '../pages/CartPage';
+import { HeaderComponent } from '../components/HeaderComponent';
 
 type suaceDemoFixture = {
     loginPage: LoginPage;
     productListPage: ProductListPage;
     cartPage: CartPage;
+    headerComponent: HeaderComponent;
 }
 
 export const test = base.extend<suaceDemoFixture>({
@@ -23,5 +25,10 @@ export const test = base.extend<suaceDemoFixture>({
     cartPage: async ({page}, use) => {
         const cartPage = new CartPage(page);
         await use(cartPage);
+    },
+
+    headerComponent: async ({page}, use) => {
+        const headerComponent = new HeaderComponent(page);
+        await use(headerComponent);
     }
 })
