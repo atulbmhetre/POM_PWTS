@@ -5,7 +5,7 @@ import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { HeaderComponent } from '../components/HeaderComponent';
 
-type sauceDemoFixture = {
+type sauceDemoFixtures = {
     loginPage: LoginPage;
     productListPage: ProductListPage;
     cartPage: CartPage;
@@ -13,7 +13,7 @@ type sauceDemoFixture = {
     headerComponent: HeaderComponent;
 }
 
-export const test = base.extend<sauceDemoFixture>({
+export const test = base.extend<sauceDemoFixtures>({
 
     loginPage: async ({page}, use) => {
         const loginPage = new LoginPage(page);

@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from '../fixture/sauceDemoPageFixture';
+import { test } from '../fixtures/sauceDemoPageFixtures';
 import { TestDataUtil } from '../utils/TestDataUtil';
 
 test("Validate Add to Cart", async ({ page, productListPage, headerComponent }) => {

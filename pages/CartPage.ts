@@ -25,6 +25,8 @@ export class CartPage {
     }
 
     async proceedToCheckout(): Promise<void> {
+        await this.page.waitForTimeout(1000); // Wait for 1 second before clicking the checkout button
+        await this.page.waitForTimeout(1000); // Wait for 1 second before clicking the checkout button
         await this.checkoutButton.click();
     }
 
