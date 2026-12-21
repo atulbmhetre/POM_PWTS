@@ -1,38 +1,45 @@
 import { expect } from '@playwright/test';
-//import { LoginPage } from '../pages/LoginPage';
-//import { ProductListPage } from '../Pages/ProductListPage';
-//import { CartPage } from '../pages/CartPage';
 import { test } from '../fixture/sauceDemoPageFixture';
-import { HeaderComponent } from '../components/HeaderComponent';
+import { TestDataUtil } from '../utils/TestDataUtil';
 
-
-test("Validate Add to Cart", async ({page, loginPage, productListPage, headerComponent}) => {
-
-    //const loginPage = new LoginPage(page);
-    //const productListPage = new ProductListPage(page);
-
-    // await loginPage.openApplication();
-    // await loginPage.doLogin(validUser.userName, validUser.password);
+test("Validate Add to Cart", async ({ page, productListPage, headerComponent }) => {
+    const { products } = TestDataUtil.getProductData();
     await page.goto('/inventory.html');
-    await productListPage.addToCartButton.click();
+    await productListPage.addItemToCart(products.backpack);
     await headerComponent.verifyBurgemenu();
-    await expect(productListPage.cartBadgeIcon).toHaveText('1');
-    
+    await headerComponent.verifyCartBadgeCount('1');
 })
 
-test("Validate Item in Cart", async ({page, loginPage, productListPage, cartPage, headerComponent}) => {
-
-    // const loginPage = new LoginPage(page);
-    // const productListPage = new ProductListPage(page);
-    // const cartPage = new CartPage(page);
-
-    // await loginPage.openApplication();
-    // await loginPage.doLogin(validUser.userName, validUser.password);
+test("Validate Item in Cart", async ({ page, productListPage, cartPage, headerComponent }) => {
+    const { products } = TestDataUtil.getProductData();
     await page.goto('/inventory.html');
-    await productListPage.addToCartButton.click();
-    await productListPage.cartIcon.click();
+    await productListPage.addItemToCart(products.backpack);
+    await headerComponent.openCart();
     await expect(page).toHaveURL('/cart.html');
     await headerComponent.verifyBurgemenu();
-    await expect(cartPage.cartProduct).toHaveText('Sauce Labs Backpack')
-    
+    await cartPage.verifyItem(products.backpack);
+})
+
+test("Checkout recorded cart flow", async ({ page, productListPage, cartPage, checkoutPage, headerComponent }) => {
+    const { products } = TestDataUtil.getProductData();
+    const { validCustomer } = TestDataUtil.getCheckoutData();
+    await page.goto('/inventory.html');
+
+    await productListPage.addItemToCart(products.backpack);
+    await headerComponent.openCart();
+    await cartPage.continueShopping();
+
+    await productListPage.addItemToCart(products.bikeLight);
+    await headerComponent.openCart();
+    await cartPage.continueShopping();
+
+    await productListPage.addItemToCart(products.boltTShirt);
+    await headerComponent.openCart();
+    await cartPage.removeItem(products.boltTShirt);
+    await cartPage.proceedToCheckout();
+
+    await checkoutPage.submitShippingDetails(validCustomer.firstName, validCustomer.lastName, validCustomer.postalCode);
+    await expect(page).toHaveURL('/checkout-step-two.html');
+    await checkoutPage.cancelCheckout();
+    await expect(page).toHaveURL('/inventory.html');
 })

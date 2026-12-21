@@ -1,24 +1,16 @@
-import { Page, Locator } from "@playwright/test";
+import { Locator, Page } from '@playwright/test';
 
-export class ProductListPage{
-    readonly page: Page;
-    readonly addToCartButton: Locator;
-    readonly cartBadgeIcon: Locator;
-    readonly cartIcon: Locator;
+export class ProductListPage {
+    private readonly inventoryItems: Locator;
 
-    constructor(page: Page){
-        this.page = page;
-        this.addToCartButton = page.locator('#add-to-cart-sauce-labs-backpack');
-        this.cartBadgeIcon = page.locator('.shopping_cart_badge');
-        this.cartIcon = page.locator('.shopping_cart_link');
+    constructor(page: Page) {
+        this.inventoryItems = page.locator('.inventory_item');
     }
 
-    async clickAddToCartButton(){
-        await this.addToCartButton.click();
+    async addItemToCart(productName: string): Promise<void> {
+        await this.inventoryItems
+            .filter({ hasText: productName })
+            .getByRole('button', { name: 'Add to cart' })
+            .click();
     }
-
-    async clickCartIcon(){
-        await this.cartIcon.click();
-    }
-
 }

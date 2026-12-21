@@ -2,16 +2,18 @@ import { test as base, Fixtures } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductListPage } from '../pages/ProductListPage';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
 import { HeaderComponent } from '../components/HeaderComponent';
 
-type suaceDemoFixture = {
+type sauceDemoFixture = {
     loginPage: LoginPage;
     productListPage: ProductListPage;
     cartPage: CartPage;
+    checkoutPage: CheckoutPage;
     headerComponent: HeaderComponent;
 }
 
-export const test = base.extend<suaceDemoFixture>({
+export const test = base.extend<sauceDemoFixture>({
 
     loginPage: async ({page}, use) => {
         const loginPage = new LoginPage(page);
@@ -25,6 +27,10 @@ export const test = base.extend<suaceDemoFixture>({
     cartPage: async ({page}, use) => {
         const cartPage = new CartPage(page);
         await use(cartPage);
+    },
+
+    checkoutPage: async ({page}, use) => {
+        await use(new CheckoutPage(page));
     },
 
     headerComponent: async ({page}, use) => {
