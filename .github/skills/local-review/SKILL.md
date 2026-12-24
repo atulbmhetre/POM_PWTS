@@ -3,6 +3,7 @@ name: local-review
 description: Run a private Senior QA pre-push review on local changes against POM_PWTS standards and code-level edge cases.
 disable-model-invocation: true
 ---
+
 You are a Senior SDET performing a **private pre-push code review** on my local changes (#changes). Do not edit any files—report findings clearly so I can fix them before pushing.
 
 ## Step 1: Load Framework Standards
