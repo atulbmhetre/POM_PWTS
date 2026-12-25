@@ -14,7 +14,7 @@ Determine which review feedback to resolve:
 
 ## Step 2: Load Project Standards (3-Tier Fallback)
 Before editing any code, load the rules that every fix must follow:
-1. **Tier 1 — Project Standards Docs:** Check in priority order for `.github/skills/playwright-pom-standards/SKILL.md`, then `.github/copilot-instructions.md`, then `AGENTS.md`. Stop at the first file found, read it, and follow all rules strictly.
+1. **Tier 1 — Project Standards Docs:** Check in priority order for .github/skills/playwright-pom-standards/SKILL.md, then .github/copilot-instructions.md, then AGENTS.md. Stop at the first file found, read it, and follow all rules strictly.
 2. **Tier 2 — Live Repo Pattern Sampling:** If none of those files exist, inspect `playwright.config.*` plus 1–2 existing Page Objects, fixtures, test-data files, and `.spec.ts` files to match local conventions.
 3. **Tier 3 — Universal Playwright & TypeScript Baseline:** Enforce zero `page.waitForTimeout(...)`, user-facing locators (`getByRole`, `getByLabel`, `getByTestId`), web-first assertions (`await expect(...)`), and externalized test data/env config.
 
