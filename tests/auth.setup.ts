@@ -1,4 +1,4 @@
-import { test as loginSetup } from '../fixture/sauceDemoPageFixture';
+import { test as loginSetup } from '../fixtures/sauceDemoPageFixtures';
 import { expect } from '@playwright/test';
 import { TestDataUtil } from '../utils/TestDataUtil';
 import { EnvConfigUtil } from '../utils/EnvConfigUtil';

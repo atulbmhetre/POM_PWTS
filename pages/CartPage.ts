@@ -1,13 +1,11 @@
 import { expect, Locator, Page } from '@playwright/test';
 
 export class CartPage {
-    private readonly page: Page;
     private readonly cartItems: Locator;
     private readonly continueShoppingButton: Locator;
     private readonly checkoutButton: Locator;
 
     constructor(page: Page) {
-        this.page = page;
         this.cartItems = page.locator('.cart_item');
         this.continueShoppingButton = page.locator('[data-test="continue-shopping"]');
         this.checkoutButton = page.locator('[data-test="checkout"]');
