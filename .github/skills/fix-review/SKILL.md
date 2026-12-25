@@ -12,11 +12,16 @@ Determine which review feedback to resolve:
 2. **GitHub PR Mode:** If a PR number is provided (e.g., `#2`) or no local review findings exist in chat, detect the active repository and current branch, then use GitHub MCP tools (`github-list_pull_requests` / `github-pull_request_read` with `get_reviews` and `get_review_comments`) to fetch all **active, unresolved** review summaries and inline diff comments.
 3. If no unresolved findings exist from either source, report that clearly and stop.
 
-## Step 2: Load Project Standards (3-Tier Fallback)
-Before editing any code, load the rules that every fix must follow:
-1. **Tier 1 — Project Standards Docs:** Check in priority order for .github/skills/playwright-pom-standards/SKILL.md, then .github/copilot-instructions.md, then AGENTS.md. Stop at the first file found, read it, and follow all rules strictly.
-2. **Tier 2 — Live Repo Pattern Sampling:** If none of those files exist, inspect `playwright.config.*` plus 1–2 existing Page Objects, fixtures, test-data files, and `.spec.ts` files to match local conventions.
-3. **Tier 3 — Universal Playwright & TypeScript Baseline:** Enforce zero `page.waitForTimeout(...)`, user-facing locators (`getByRole`, `getByLabel`, `getByTestId`), web-first assertions (`await expect(...)`), and externalized test data/env config.
+## Step 2: Zero-Assumption Standards & Architecture Discovery
+1. **Check for Project Playwright Standards First:** Search `.github/skills/*/SKILL.md` (and `.github/instructions/*.instructions.md` if present) for any skill covering Playwright framework architecture, coding standards, or POM rules.
+   - **If found:** Read that file and treat it as the authoritative rulebook—skip repo layout sampling.
+2. **Fallback — Live Repo Discovery (Only If No Standards Skill Exists):**
+   - Run `fileSearch` with pattern `*/*` to map the repository's actual folders (Test Specs, Page/Screen Abstractions, Shared UI Modules, Fixtures/Helpers, Test Data/Config) and read `playwright.config.*` if present.
+   - Read **one** existing `.spec.*` / `.test.*` file (and its fixture/base test file, if used) to detect the local pattern (Fixture-based POM, Class-based POM, Functional helpers, BDD, or Flat).
+3. **Universal Playwright & TypeScript Baseline (Always Enforce):**
+   - Keep locators (`private readonly` where supported) and UI interactions inside Page Objects/components; keep `.spec.*` files focused on business-intent flows and assertions.
+   - Prefer user-facing locators (`getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`, `getByTestId`) over brittle CSS/XPath selectors, and parameterize repeating UI locators.
+   - Flag/avoid `page.waitForTimeout(...)`, `test.only`, unintentional `test.skip`, non-retrying manual checks instead of `await expect(...)`, and hardcoded credentials or environment URLs.
 
 ## Step 3: Triage & Apply Fixes
 1. Inspect the full target file(s) around every finding so you understand surrounding methods, imports, and fixtures.
