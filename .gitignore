@@ -25,3 +25,7 @@ node_modules/
 # OS & Editor
 .DS_Store
 Thumbs.db
+
+# huggingface
+ai-impact/.vector-store.json
+ai-impact/.cache/
