@@ -29,3 +29,4 @@ Thumbs.db
 # huggingface
 ai-impact/.vector-store.json
 ai-impact/.cache/
+ai-triage/.failure-store.json

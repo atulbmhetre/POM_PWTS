@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "ai:index": "tsx ai-impact/cli.ts index",
-    "ai:analyze": "tsx ai-impact/cli.ts analyze"
+    "ai:analyze": "tsx ai-impact/cli.ts analyze",
+    "ai:triage:ingest": "tsx ai-triage/cli.ts ingest",
+    "ai:triage:query": "tsx ai-triage/cli.ts query",
+    "ai:triage:summary": "tsx ai-triage/cli.ts summary"
   },
   "keywords": [],
   "author": "",
